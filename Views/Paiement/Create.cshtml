@@ -1,0 +1,67 @@
+﻿@model GestionAgenceImmobiliere.Models.Paiement
+@{
+    ViewData["Title"] = "Nouveau Paiement";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">Nouveau Paiement</h5>
+                </div>
+                <div class="card-body">
+
+                    @if (ViewBag.Contrat != null)
+                    {
+                        <div class="alert alert-info mb-4">
+                            <strong>Contrat:</strong>
+                            @ViewBag.Contrat.Bien?.Type — @ViewBag.Contrat.Bien?.Adresse |
+                            <strong>Locataire:</strong>
+                            @ViewBag.Contrat.Locataire?.Prenom @ViewBag.Contrat.Locataire?.Nom |
+                            <strong>Montant attendu:</strong>
+                            <span class="text-success fw-bold">@ViewBag.MontantAttendu DH</span>
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="ContratId" />
+
+                        <div class="mb-3">
+                            <label asp-for="DatePaiement" class="form-label fw-bold">Date de Paiement</label>
+                            <input asp-for="DatePaiement" class="form-control" type="date" />
+                            <span asp-validation-for="DatePaiement" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Mois" class="form-label fw-bold">Mois Concerné</label>
+                            <select asp-for="Mois" class="form-select" asp-items="ViewBag.Mois">
+                                <option value="">-- Choisir un mois --</option>
+                            </select>
+                            <span asp-validation-for="Mois" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Montant" class="form-label fw-bold">Montant Versé (DH)</label>
+                            <input asp-for="Montant" class="form-control" type="number" step="0.01" />
+                            <span asp-validation-for="Montant" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning">Enregistrer</button>
+                            <a asp-action="Index" class="btn btn-secondary">Retour</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

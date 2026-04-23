@@ -1,0 +1,91 @@
+﻿@model IEnumerable<GestionAgenceImmobiliere.Models.Bien>
+@{
+    ViewData["Title"] = "Liste des Biens";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Liste des Biens</h2>
+        <a asp-action="Create" class="btn btn-primary">+ Ajouter un bien</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0" id="biensTable">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Type</th>
+                        <th>Adresse</th>
+                        <th>Ville</th>
+                        <th>Surface</th>
+                        <th>Loyer</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><span class="badge bg-primary">@item.Type</span></td>
+                            <td>@item.Adresse</td>
+                            <td>@item.Ville</td>
+                            <td>@item.Surface m²</td>
+                            <td class="text-success fw-bold">@item.Loyer DH</td>
+                            <td>
+                                @if (item.IsDisponible)
+                                {
+                                    <span class="badge bg-success">Disponible</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Loué</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.Id"
+                                   class="btn btn-info btn-sm">Détails</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id"
+                                   class="btn btn-warning btn-sm">Modifier</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id"
+                                   class="btn btn-danger btn-sm">Supprimer</a>
+                                @if (item.IsDisponible)
+                                {
+                                    <a asp-controller="Contrats" asp-action="Create"
+                                       asp-route-bienId="@item.Id"
+                                       class="btn btn-success btn-sm">Louer</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#biensTable').DataTable({
+                language: {
+                    search: "Rechercher:",
+                    lengthMenu: "Afficher _MENU_ éléments",
+                    info: "Affichage de _START_ à _END_ sur _TOTAL_ éléments",
+                    paginate: { previous: "Précédent", next: "Suivant" }
+                }
+            });
+        });
+    </script>
+}

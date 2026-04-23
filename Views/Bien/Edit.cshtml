@@ -1,0 +1,70 @@
+﻿@model GestionAgenceImmobiliere.Models.Bien
+@{
+    ViewData["Title"] = "Modifier le Bien";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">Modifier le Bien</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Type de Bien</label>
+                            <input asp-for="Type" class="form-control" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Adresse</label>
+                                <input asp-for="Adresse" class="form-control" />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Ville</label>
+                                <input asp-for="Ville" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Surface (m²)</label>
+                                <input asp-for="Surface" type="number" class="form-control" />
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Loyer (DH)</label>
+                                <input asp-for="Loyer" type="number" step="0.01" class="form-control" />
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Charges (DH)</label>
+                                <input asp-for="Charges" type="number" step="0.01" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input asp-for="IsDisponible" class="form-check-input" type="checkbox" />
+                                <label class="form-check-label fw-bold">Disponible</label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning"> Enregistrer</button>
+                            <a asp-action="Index" class="btn btn-secondary"> Retour</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

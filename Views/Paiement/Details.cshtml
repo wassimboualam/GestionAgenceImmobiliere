@@ -1,0 +1,78 @@
+﻿@model GestionAgenceImmobiliere.Models.Paiement
+@{
+    ViewData["Title"] = "Détails du Paiement";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Détails du Paiement</h2>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">Informations du Paiement</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Mois Concerné</p>
+                    <p class="fw-bold">@Model.Mois</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Date Paiement</p>
+                    <p class="fw-bold">@Model.DatePaiement.ToString("dd/MM/yyyy")</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Montant Payé</p>
+                    <p class="fw-bold text-success fs-5">@Model.Montant DH</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Bien</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Type</p>
+                    <span class="badge bg-primary fs-6">@Model.Contrat?.Bien?.Type</span>
+                </div>
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Adresse</p>
+                    <p class="fw-bold">@Model.Contrat?.Bien?.Adresse</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Ville</p>
+                    <p class="fw-bold">@Model.Contrat?.Bien?.Ville</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Locataire</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Nom & Prénom</p>
+                    <p class="fw-bold">@Model.Contrat?.Locataire?.Prenom @Model.Contrat?.Locataire?.Nom</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Téléphone</p>
+                    <p class="fw-bold">@Model.Contrat?.Locataire?.Telephone</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Email</p>
+                    <p class="fw-bold">@Model.Contrat?.Locataire?.Email</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-secondary">Retour</a>
+    </div>
+</div>

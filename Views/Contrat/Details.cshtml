@@ -1,0 +1,120 @@
+﻿@model GestionAgenceImmobiliere.Models.Contrat
+@{
+    ViewData["Title"] = "Détails du Contrat";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4"> Détails du Contrat</h2>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Informations du Contrat</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Date Début</p>
+                    <p class="fw-bold">@Model.DateDebut.ToString("dd/MM/yyyy")</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Date Fin</p>
+                    <p class="fw-bold">@Model.DateFin.ToString("dd/MM/yyyy")</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="text-muted mb-1">Loyer Appliqué</p>
+                    <p class="fw-bold text-success fs-5">@Model.LoyerApplique DH</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Bien Associé</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <p class="text-muted mb-1">Type</p>
+                    <span class="badge bg-primary fs-6">@Model.Bien?.Type</span>
+                </div>
+                <div class="col-md-3">
+                    <p class="text-muted mb-1">Adresse</p>
+                    <p class="fw-bold">@Model.Bien?.Adresse</p>
+                </div>
+                <div class="col-md-3">
+                    <p class="text-muted mb-1">Ville</p>
+                    <p class="fw-bold">@Model.Bien?.Ville</p>
+                </div>
+                <div class="col-md-3">
+                    <p class="text-muted mb-1">Surface</p>
+                    <p class="fw-bold">@Model.Bien?.Surface m²</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0"> Locataire</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <p class="text-muted mb-1">Nom & Prénom</p>
+                    <p class="fw-bold">@Model.Locataire?.Prenom @Model.Locataire?.Nom</p>
+                </div>
+                <div class="col-md-3">
+                    <p class="text-muted mb-1">CIN</p>
+                    <p class="fw-bold">@Model.Locataire?.CIN</p>
+                </div>
+                <div class="col-md-3">
+                    <p class="text-muted mb-1">Téléphone</p>
+                    <p class="fw-bold">@Model.Locataire?.Telephone</p>
+                </div>
+                <div class="col-md-3">
+                    <p class="text-muted mb-1">Email</p>
+                    <p class="fw-bold">@Model.Locataire?.Email</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0"> Paiements</h5>
+        </div>
+        <div class="card-body p-0">
+            @if (Model.Paiements != null && Model.Paiements.Any())
+            {
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Mois</th>
+                            <th>Date Paiement</th>
+                            <th>Montant</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model.Paiements)
+                        {
+                            <tr>
+                                <td>@p.Mois</td>
+                                <td>@p.DatePaiement.ToString("dd/MM/yyyy")</td>
+                                <td class="text-success fw-bold">@p.Montant DH</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted p-3">Aucun paiement enregistré.</p>
+            }
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-secondary">Retour</a>
+    </div>
+</div>

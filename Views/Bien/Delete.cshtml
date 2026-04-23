@@ -1,0 +1,46 @@
+﻿@model GestionAgenceImmobiliere.Models.Bien
+@{
+    ViewData["Title"] = "Supprimer le Bien";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">Supprimer le Bien</h5>
+                </div>
+                <div class="card-body text-center">
+                    <p class="fs-5">Voulez-vous vraiment supprimer ce bien ?</p>
+
+                    <div class="alert alert-light border mb-4 text-start">
+                        <p><strong>Type:</strong> <span class="badge bg-primary">@Model.Type</span></p>
+                        <p><strong>Adresse:</strong> @Model.Adresse</p>
+                        <p><strong>Ville:</strong> @Model.Ville</p>
+                        <p><strong>Loyer:</strong> @Model.Loyer DH</p>
+                        <p class="mb-0">
+                            <strong>Statut:</strong>
+                            @if (Model.IsDisponible)
+                            {
+                                <span class="badge bg-success">IsDisponible</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Loué</span>
+                            }
+                        </p>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex gap-2 justify-content-center">
+                            <button type="submit" class="btn btn-danger"> Confirmer la suppression</button>
+                            <a asp-action="Index" class="btn btn-secondary"> Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

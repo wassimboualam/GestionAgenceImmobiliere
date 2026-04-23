@@ -1,0 +1,83 @@
+﻿@model GestionAgenceImmobiliere.Models.Bien
+@{
+    ViewData["Title"] = "Ajouter un Bien";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Ajouter un Bien</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Type de Bien</label>
+                            <select name="Type" class="form-select" required>
+                                <option value="">-- Choisir un type --</option>
+                                <option value="Appartement"> Appartement</option>
+                                <option value="Studio">Studio</option>
+                                <option value="Villa">Villa</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Description</label>
+                            <textarea name="Description" class="form-control" rows="3"
+                                      placeholder="Description du bien..."></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Adresse</label>
+                                <input name="Adresse" class="form-control"
+                                       placeholder="***" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Ville</label>
+                                <input name="Ville" class="form-control"
+                                       placeholder="***" required />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Surface (m²)</label>
+                                <input name="Surface" type="number" class="form-control"
+                                       placeholder="***" required />
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Loyer (DH)</label>
+                                <input name="Loyer" type="number" step="0.01" class="form-control"
+                                       placeholder="***" required />
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Charges (DH)</label>
+                                <input name="Charges" type="number" step="0.01" class="form-control"
+                                       placeholder="***" />
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input name="IsDisponible" class="form-check-input" type="checkbox"
+                                       id="disponible" value="true" />
+                                <label class="form-check-label fw-bold" for="disponible">
+                                    Disponible
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">💾 Enregistrer</button>
+                            <a asp-action="Index" class="btn btn-secondary">⬅ Retour</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

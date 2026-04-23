@@ -1,0 +1,36 @@
+﻿@model GestionAgenceImmobiliere.Models.Paiement
+@{
+    ViewData["Title"] = "Supprimer le Paiement";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">Supprimer le Paiement</h5>
+                </div>
+                <div class="card-body text-center">
+                    <p class="fs-5">Voulez-vous vraiment supprimer ce paiement ?</p>
+
+                    <div class="alert alert-light border mb-4 text-start">
+                        <p><strong>Mois:</strong> @Model.Mois</p>
+                        <p><strong>Date:</strong> @Model.DatePaiement.ToString("dd/MM/yyyy")</p>
+                        <p><strong>Montant:</strong> <span class="text-success fw-bold">@Model.Montant DH</span></p>
+                        <p><strong>Bien:</strong> @Model.Contrat?.Bien?.Type — @Model.Contrat?.Bien?.Adresse</p>
+                        <p class="mb-0"><strong>Locataire:</strong> @Model.Contrat?.Locataire?.Prenom @Model.Contrat?.Locataire?.Nom</p>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex gap-2 justify-content-center">
+                            <button type="submit" class="btn btn-danger">Confirmer</button>
+                            <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

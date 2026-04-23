@@ -1,0 +1,27 @@
+﻿@model GestionAgenceImmobiliere.Models.Locataire
+
+<h2>Historique des contrats</h2>
+
+<h4>@Model.Nom @Model.Prenom</h4>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Bien</th>
+            <th>Date début</th>
+            <th>Date fin</th>
+            <th>Loyer</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Contrats)
+        {
+            <tr>
+                <td>@c.Bien.Type</td>
+                <td>@c.DateDebut</td>
+                <td>@c.DateFin</td>
+                <td>@c.LoyerApplique</td>
+            </tr>
+        }
+    </tbody>
+</table>
